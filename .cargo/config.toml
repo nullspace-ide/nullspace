@@ -1,0 +1,4 @@
+[build]
+# Limit parallel rustc jobs to avoid exhausting Windows virtual memory / pagefile
+# when compiling large Win32 crates (windows, windows-sys, webview2-com-sys).
+jobs = 2

@@ -1,0 +1,45 @@
+[package]
+name = "nullspace"
+version = "0.1.0"
+description = "Nullspace — Monochrome dark-and-white code editor built with Monaco, TypeScript, Rust, and Tailwind CSS"
+authors = ["Nullspace"]
+edition = "2021"
+
+[lib]
+name = "nullspace_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ignore = "0.4"
+regex = "1"
+portable-pty = "0.8"
+notify = "7"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+dirs = "6"
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.13", features = ["json"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[profile.dev]
+incremental = true
+debug = 0
+
+[profile.dev.package."*"]
+debug = 0
+opt-level = 0
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

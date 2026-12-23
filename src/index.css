@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+@layer base {
+  :root {
+    --ns-bg-void: #121215;
+    --ns-bg-chrome: #0e0e11;
+    --ns-bg-surface: #15151a;
+    --ns-bg-elevated: #1a1a21;
+    --ns-bg-hover: #212129;
+    --ns-bg-active: #272731;
+    --ns-border: #22222a;
+    --ns-border-strong: #32323d;
+    --ns-fg-primary: #e6e6ea;
+    --ns-fg-secondary: #b4b4c0;
+    --ns-fg-muted: #767686;
+    --ns-fg-subtle: #555563;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--ns-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--ns-bg-void);
+    color: var(--ns-fg-primary);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+/* Cozy Subtle Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 230, 234, 0.11);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 230, 234, 0.22);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Tauri drag region support */
+[data-tauri-drag-region] {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Soft matte breakpoint marker (no harsh glow) */
+.ns-breakpoint-glyph {
+  background: #f59e9e;
+  border-radius: 9999px;
+  width: 9px !important;
+  height: 9px !important;
+  margin-left: 5px;
+  margin-top: 6px;
+}
+
+.ns-breakpoint-line {
+  background: rgba(245, 158, 158, 0.08);
+}
+
+/* Cozy Markdown Preview Typography */
+.ns-markdown {
+  color: #d8d8e0;
+  line-height: 1.75;
+  user-select: text;
+}
+.ns-markdown h1,
+.ns-markdown h2,
+.ns-markdown h3,
+.ns-markdown h4 {
+  color: #ededf2;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.02em;
+}
+.ns-markdown h1 {
+  font-size: 1.75rem;
+  border-bottom: 1px solid #26262f;
+  padding-bottom: 0.35em;
+}
+.ns-markdown h2 {
+  font-size: 1.35rem;
+  border-bottom: 1px solid #22222b;
+  padding-bottom: 0.25em;
+}
+.ns-markdown h3 {
+  font-size: 1.1rem;
+}
+.ns-markdown p {
+  margin: 0.75em 0;
+}
+.ns-markdown a {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ns-markdown code {
+  background: #1b1b22;
+  border: 1px solid #2a2a34;
+  padding: 0.12em 0.4em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  color: #e8e8ee;
+}
+.ns-markdown pre {
+  background: #0e0e12;
+  border: 1px solid #24242d;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.ns-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.ns-markdown blockquote {
+  border-left: 2px solid #93c5fd;
+  padding-left: 1rem;
+  color: #9c9caa;
+  margin: 1rem 0;
+}
+.ns-markdown ul,
+.ns-markdown ol {
+  padding-left: 1.5rem;
+  margin: 0.75em 0;
+}
+.ns-markdown ul {
+  list-style-type: disc;
+}
+.ns-markdown ol {
+  list-style-type: decimal;
+}
+.ns-markdown hr {
+  border-color: #262630;
+  margin: 1.5rem 0;
+}
+.ns-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.ns-markdown th,
+.ns-markdown td {
+  border: 1px solid #262630;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+}
+.ns-markdown th {
+  background: #17171d;
+  color: #ededf2;
+}
